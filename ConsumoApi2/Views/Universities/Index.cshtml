@@ -1,0 +1,38 @@
+﻿@model List<ConsumoApi2.Models.Universidad>
+
+<h2>Universidades en Colombia</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>País</th>
+                <th>Página web</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var uni in Model)
+            {
+                <tr>
+                    <td>@uni.Name</td>
+                    <td>@uni.Country</td>
+                    <td>
+                        <a href="@uni.Web_Pages.FirstOrDefault()" target="_blank">
+                            @uni.Web_Pages.FirstOrDefault()
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+else
+{
+    <p>No se encontraron universidades.</p>
+}
